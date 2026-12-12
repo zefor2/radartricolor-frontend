@@ -13,7 +13,10 @@ const sources = computed(() => props.headline.sources.map((s) => s.name).join(' 
       <span class="tag">Manchete do dia</span>
       <h1 class="display title">{{ headline.title }}</h1>
       <p class="summary">
-        Reunido a partir de {{ headline.itemCount }} matérias de {{ headline.sourceCount }} veículos. {{ headline.summary }}
+        <template v-if="headline.itemCount > 1">
+          Reunido a partir de {{ headline.itemCount }} matérias de {{ headline.sourceCount }} veículos.
+        </template>
+        {{ headline.summary }}
       </p>
       <span class="meta">{{ sources }} · <time :datetime="headline.publishedAt">{{ relativeTime(headline.publishedAt) }}</time></span>
     </div>

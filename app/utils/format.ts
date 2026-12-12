@@ -79,7 +79,7 @@ export function cleanSummary(text: string | null | undefined): string {
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(Number.parseInt(h, 16)))
     .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m)
     .replace(/ /g, ' ')
-    .replace(/\s*\[…\]\s*$/, '…')
+    .replace(/\.?\s*\[…\]\s*$/, '…')
     .replace(/\s+/g, ' ')
     .trim()
 }

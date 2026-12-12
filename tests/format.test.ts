@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { compactNumber, duration, initials, normalizeSearch, relativeTime, updatedLabel } from '~/utils/format'
+import { cleanSummary, compactNumber, duration, initials, normalizeSearch, relativeTime, updatedLabel } from '~/utils/format'
 
 describe('format', () => {
   it('compacta números como no protótipo', () => {
@@ -37,5 +37,13 @@ describe('format', () => {
     expect(initials('Arquibancada Tricolor')).toBe('AT')
     expect(initials('LOKO SÃOPAULINO')).toBe('LS')
     expect(normalizeSearch('  São Paulo ')).toBe('sao paulo')
+  })
+})
+
+describe('cleanSummary', () => {
+  it('decodifica entidades e troca "[…]" final por reticências sem repetir o ponto', () => {
+    expect(cleanSummary('neste pleito.&#160; [&#8230;]')).toBe('neste pleito…')
+    expect(cleanSummary('A &amp; B &quot;c&quot;')).toBe('A & B "c"')
+    expect(cleanSummary(null)).toBe('')
   })
 })
